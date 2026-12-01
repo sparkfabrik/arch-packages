@@ -1,6 +1,6 @@
 pkgbase = voice-strip
 	pkgdesc = Live microphone through a broadcast voice chain, published as a virtual microphone
-	pkgver = 0.7.6
+	pkgver = 0.7.7
 	pkgrel = 1
 	url = https://github.com/paolomainardi/voice-strip
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = voice-strip
 	optdepends = vulkan-driver: GPU rendering
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/paolomainardi/voice-strip/releases/download/v0.7.6/voice-strip-v0.7.6-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 6f2ecb79d332b95f3aeaefb3ec44aa00929f5b4739529bfe2f998efd28017987
+	source_x86_64 = https://github.com/paolomainardi/voice-strip/releases/download/v0.7.7/voice-strip-v0.7.7-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ce2d044e270794001d7a5a6a2821aff15dbe6c2d19ad96ca7fc3466bb56e5f6a
 
 pkgname = voice-strip
