@@ -1,6 +1,6 @@
 pkgbase = netbird-ui
 	pkgdesc = NetBird desktop app with system tray
-	pkgver = 0.84.0
+	pkgver = 0.84.1
 	pkgrel = 1
 	url = https://netbird.io
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = netbird-ui
 	optdepends = netbird: the NetBird daemon this app controls
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/netbirdio/netbird/v0.84.0/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/netbirdio/netbird/v0.84.1/LICENSE
 	sha256sums = 8343fe949e32a30e2261c4f0967365271d08c4644e879dec5b998d1af666fdb3
-	source_x86_64 = https://github.com/netbirdio/netbird/releases/download/v0.84.0/netbird-ui_0.84.0_linux_amd64.deb
-	sha256sums_x86_64 = 0cae6d0d0d69ef8e676838153ac5ed3dc305247e3bc68a9e35fe783216a8a4db
+	source_x86_64 = https://github.com/netbirdio/netbird/releases/download/v0.84.1/netbird-ui_0.84.1_linux_amd64.deb
+	sha256sums_x86_64 = 3a427161272ca7b4eff8ee73af62e8cb5498f4efaa1f847d0c5aeb93ef5ed236
 
 pkgname = netbird-ui
