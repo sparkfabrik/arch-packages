@@ -28,7 +28,7 @@ done
 dependencies=()
 while read -r dependency; do
   name="${dependency%%[<>=]*}"
-  if ! printf '%s\n' "${recipe_dependencies[@]}" | grep -qxF -- "${name}"; then
+  if ! grep -qxF -- "${name}" < <(printf '%s\n' "${recipe_dependencies[@]}"); then
     dependencies+=("${dependency}")
   fi
 done < <(awk '$1 ~ /^(depends|makedepends|checkdepends)(_x86_64)?$/ {print $3}' generated.SRCINFO)
