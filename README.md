@@ -15,13 +15,14 @@ Maintained by SparkFabrik. This is an independent repository, not an official Ar
 
 ## Available packages
 
-| Package       | Application                                               | Source                         | Architecture | Distribution             |
-| ------------- | --------------------------------------------------------- | ------------------------------ | ------------ | ------------------------ |
-| `voice-strip` | Live microphone processing and virtual microphone         | Official GitHub release        | `x86_64`     | Signed pacman repository |
-| `herdr-core`  | Herdr terminals for coding agents (`hc` CLI and core)     | Official Herdr release archive | `x86_64`     | Signed pacman repository |
-| `herdr-app`   | Herdr desktop app for terminals and coding agents         | Official Herdr release archive | `x86_64`     | Signed pacman repository |
-| `netbird`     | NetBird WireGuard overlay network client (CLI and daemon) | Official GitHub release        | `x86_64`     | Signed pacman repository |
-| `netbird-ui`  | NetBird desktop app with system tray                      | Official GitHub release        | `x86_64`     | Signed pacman repository |
+| Package        | Application                                               | Source                                 | Architecture | Distribution             |
+| -------------- | --------------------------------------------------------- | -------------------------------------- | ------------ | ------------------------ |
+| `voice-strip`  | Live microphone processing and virtual microphone         | Official GitHub release                | `x86_64`     | Signed pacman repository |
+| `herdr-core`   | Herdr terminals for coding agents (`hc` CLI and core)     | Official Herdr release archive         | `x86_64`     | Signed pacman repository |
+| `herdr-app`    | Herdr desktop app for terminals and coding agents         | Official Herdr release archive         | `x86_64`     | Signed pacman repository |
+| `netbird`      | NetBird WireGuard overlay network client (CLI and daemon) | Official GitHub release                | `x86_64`     | Signed pacman repository |
+| `netbird-ui`   | NetBird desktop app with system tray                      | Official GitHub release                | `x86_64`     | Signed pacman repository |
+| `lastpass-cli` | LastPass command line interface (`lpass`)                 | Built from the official source release | `x86_64`     | Signed pacman repository |
 
 `herdr-core` installs `/usr/bin/herdr-core` and `/usr/bin/hc` without running Herdr's install script. Update it with `pacman -Syu`; `hc update` declines to replace a pacman-owned binary. If you used Herdr's installer before, remove `~/.local/bin/herdr-core` and its `~/.local/bin/hc` link, which would shadow the package on PATH, then run `hc server restart` when convenient: running terminals keep running.
 
@@ -29,7 +30,7 @@ Maintained by SparkFabrik. This is an independent repository, not an official Ar
 
 `netbird` installs the daemon as `netbird.service` on the default socket that the CLI and `netbird-ui` use. Start it with `sudo systemctl enable --now netbird`, then run `netbird up` or sign in from the tray. `netbird-ui` recommends `netbird` but does not depend on it.
 
-`herdr-core`, `herdr-app`, `netbird`, `netbird-ui` and `voice-strip` are published as signed binary packages; see [Signed binary repository](#signed-binary-repository). Herdr is third-party software under the Apache-2.0 license, published here with platform-team approval; both Herdr packages install its license and third-party notices. ARM builds and publication to the AUR are outside the current scope.
+`herdr-core`, `herdr-app`, `netbird`, `netbird-ui`, `lastpass-cli` and `voice-strip` are published as signed binary packages; see [Signed binary repository](#signed-binary-repository). Herdr is third-party software under the Apache-2.0 license, published here with platform-team approval; both Herdr packages install its license and third-party notices. ARM builds and publication to the AUR are outside the current scope.
 
 > **NO WARRANTY OF ANY KIND. USE AT YOUR OWN RISK.** SparkFabrik and the contributors provide this repository, its packaging, and distributed artifacts **“AS IS” and “AS AVAILABLE,” without any express or implied warranty**, including merchantability, fitness for a particular purpose, or noninfringement. We do not guarantee security, compatibility, availability, continued maintenance, or suitability for production. To the extent permitted by applicable law, SparkFabrik and the contributors accept no liability for claims, damages, data loss, or other consequences arising from use. Third-party software remains subject to its own license terms.
 
@@ -128,7 +129,7 @@ Publication tests use temporary keys and simulated GitHub storage, with real GPG
 
 The daily workflow checks each package named in `nvchecker.toml`. A newer release updates `pkgver`, resets `pkgrel` to `1`, refreshes checksums with `updpkgsums`, regenerates `.SRCINFO`, and opens one PR per version. CI downloads and verifies the source before building. Existing PRs, including rejected versions, are not duplicated.
 
-SparkFabrik PR Automation opens the PR, so CI starts without manual approval. Packages listed in `.github/auto-merge-packages` merge automatically after required CI passes. `herdr-app`, `herdr-core`, `netbird`, `netbird-ui` and `voice-strip` are enabled. For published packages, an automatic merge publishes the new signed binary, which every subscribed machine installs on its next `pacman -Syu`. For local-only packages, merging updates the reviewed recipe; paru discovers the new version when users refresh and upgrade. It does not publish or remotely install the application.
+SparkFabrik PR Automation opens the PR, so CI starts without manual approval. Packages listed in `.github/auto-merge-packages` merge automatically after required CI passes. `herdr-app`, `herdr-core`, `netbird`, `netbird-ui` and `voice-strip` are enabled. `lastpass-cli` is built from an unsigned source tarball, so its updates wait for review. For published packages, an automatic merge publishes the new signed binary, which every subscribed machine installs on its next `pacman -Syu`. For local-only packages, merging updates the reviewed recipe; paru discovers the new version when users refresh and upgrade. It does not publish or remotely install the application.
 
 The merge workflow runs trusted code from `main`. It accepts only App-authored PRs that change the package's version, release counter, SHA256 checksum, and corresponding `.SRCINFO`. Dependency, source-template, scriptlet, workflow, and other changes require platform-team review. The merge is bound to the tested head commit. Outdated branches are updated and tested again.
 

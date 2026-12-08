@@ -1,0 +1,25 @@
+pkgbase = lastpass-cli
+	pkgdesc = LastPass command line interface (lpass)
+	pkgver = 1.6.2
+	pkgrel = 1
+	url = https://github.com/lastpass/lastpass-cli
+	arch = x86_64
+	license = GPL-2.0-or-later
+	license = MIT
+	makedepends = asciidoc
+	makedepends = bash-completion
+	makedepends = cmake
+	depends = curl
+	depends = glibc
+	depends = libgcc
+	depends = libxml2
+	depends = openssl
+	optdepends = pinentry: master password prompt through pinentry
+	optdepends = wl-clipboard: clipboard support on Wayland
+	optdepends = xclip: clipboard support on X11
+	optdepends = xsel: clipboard support on X11
+	options = !debug
+	source_x86_64 = https://github.com/lastpass/lastpass-cli/releases/download/v1.6.2/lastpass-cli-1.6.2.tar.gz
+	sha256sums_x86_64 = b65b9c951a9a17b87b8ac0500808c716ef8e5fe6e70f1fd44f23b8385aa30984
+
+pkgname = lastpass-cli
