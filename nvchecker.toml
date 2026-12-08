@@ -25,3 +25,9 @@ source = "github"
 github = "netbirdio/netbird"
 use_latest_release = true
 prefix = "v"
+
+[lastpass-cli]
+source = "github"
+github = "lastpass/lastpass-cli"
+use_latest_release = true
+prefix = "v"

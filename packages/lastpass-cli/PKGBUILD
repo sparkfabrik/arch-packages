@@ -1,0 +1,56 @@
+# Maintainer: SparkFabrik platform team
+pkgname=lastpass-cli
+pkgver=1.6.2
+pkgrel=1
+pkgdesc='LastPass command line interface (lpass)'
+arch=('x86_64')
+url='https://github.com/lastpass/lastpass-cli'
+# GPL-2.0-or-later with an OpenSSL linking exception (installed as
+# LICENSE.OpenSSL), which namcap cannot express in SPDX; MIT for pbkdf2.c.
+license=('GPL-2.0-or-later' 'MIT')
+depends=('curl' 'glibc' 'libgcc' 'libxml2' 'openssl')
+makedepends=('asciidoc' 'bash-completion' 'cmake')
+# A debug split package would break the one-package-per-recipe rule.
+options=('!debug')
+optdepends=(
+  'pinentry: master password prompt through pinentry'
+  'wl-clipboard: clipboard support on Wayland'
+  'xclip: clipboard support on X11'
+  'xsel: clipboard support on X11'
+)
+# Upstream publishes no tarball signature. The _x86_64 arrays keep the single
+# pinned checksum shape that the updater and auto-merge guard expect.
+source_x86_64=("https://github.com/lastpass/lastpass-cli/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
+sha256sums_x86_64=('b65b9c951a9a17b87b8ac0500808c716ef8e5fe6e70f1fd44f23b8385aa30984')
+
+build() {
+  cd "${pkgname}-${pkgver}"
+  # The project still declares cmake_minimum_required(VERSION 3.1), which
+  # CMake 4 rejects without a policy floor.
+  cmake -B build -S . \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -Wno-dev
+  cmake --build build --target all doc-man
+}
+
+check() {
+  cd "${pkgname}-${pkgver}"
+  # Upstream's suite runs a test build against a mock server, offline.
+  cmake --build build --target lpass-test
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  cd "${pkgname}-${pkgver}"
+  DESTDIR="${pkgdir}" cmake --install build
+  install -Dm644 build/lpass.1 "${pkgdir}/usr/share/man/man1/lpass.1"
+  install -Dm644 contrib/lpass_zsh_completion "${pkgdir}/usr/share/zsh/site-functions/_lpass"
+  install -Dm644 contrib/completions-lpass.fish "${pkgdir}/usr/share/fish/vendor_completions.d/lpass.fish"
+  install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
+  install -Dm644 LICENSE.OpenSSL "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.OpenSSL"
+  # pbkdf2.c is MIT-licensed; its header carries the notice.
+  sed -n '1,/\*\//p' pbkdf2.c > MIT-pbkdf2.txt
+  install -Dm644 MIT-pbkdf2.txt "${pkgdir}/usr/share/licenses/${pkgname}/MIT-pbkdf2.txt"
+}
