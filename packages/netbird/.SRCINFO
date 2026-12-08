@@ -1,6 +1,6 @@
 pkgbase = netbird
 	pkgdesc = WireGuard-based overlay network client (CLI and daemon)
-	pkgver = 0.84.1
+	pkgver = 0.85.0
 	pkgrel = 1
 	url = https://netbird.io
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = netbird
 	options = !debug
 	source = netbird.service
 	sha256sums = 89699978978bc463f03c477c7082d49c1bef5bca85939024e1c7d4415d718f36
-	source_x86_64 = https://github.com/netbirdio/netbird/releases/download/v0.84.1/netbird_0.84.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = f15fa32026307d58e41f8a7905d5f5448f902b3cb9af912f807fcc90aba18ded
+	source_x86_64 = https://github.com/netbirdio/netbird/releases/download/v0.85.0/netbird_0.85.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = e061e51d3be75af429da4be5c09b969996b60ae9f0aff79546302001becd5197
 
 pkgname = netbird
