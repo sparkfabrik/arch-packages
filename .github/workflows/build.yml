@@ -14,7 +14,7 @@ concurrency:
 
 env:
   GH_REPO: ${{ github.repository }}
-  ARCH_IMAGE: archlinux:base-devel@sha256:fa2d4ce3310ddd90a4208e5168be8ad367da5129af1245f38fd2d803bcbe3239
+  ARCH_IMAGE: archlinux:base-devel@sha256:77c25013573c376b92eb96021aa0e2920d7430c0cb81c44dcfe98838d4b05b4a
 
 jobs:
   select:
@@ -52,7 +52,7 @@ jobs:
   checks:
     runs-on: ubuntu-24.04
     container:
-      image: archlinux:base-devel@sha256:fa2d4ce3310ddd90a4208e5168be8ad367da5129af1245f38fd2d803bcbe3239
+      image: archlinux:base-devel@sha256:77c25013573c376b92eb96021aa0e2920d7430c0cb81c44dcfe98838d4b05b4a
     steps:
       - name: Install test tools
         run: |
@@ -135,7 +135,7 @@ jobs:
     permissions:
       contents: write
     container:
-      image: archlinux:base-devel@sha256:fa2d4ce3310ddd90a4208e5168be8ad367da5129af1245f38fd2d803bcbe3239
+      image: archlinux:base-devel@sha256:77c25013573c376b92eb96021aa0e2920d7430c0cb81c44dcfe98838d4b05b4a
     steps:
       - name: Install publication tools
         run: |
