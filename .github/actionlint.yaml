@@ -1,0 +1,5 @@
+# ubuntu-26.04 is a GitHub-hosted runner that actionlint does not know yet.
+# Remove this file once an actionlint release lists it.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
