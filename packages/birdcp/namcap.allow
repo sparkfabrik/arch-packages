@@ -1,0 +1,4 @@
+# Upstream ships a statically linked Go binary built without PIE or full RELRO;
+# the recipe repackages it unchanged and cannot relink it.
+birdcp W: ELF file ('usr/bin/birdcp') lacks FULL RELRO, check LDFLAGS.
+birdcp W: ELF file ('usr/bin/birdcp') lacks PIE.

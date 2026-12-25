@@ -31,3 +31,9 @@ source = "github"
 github = "lastpass/lastpass-cli"
 use_latest_release = true
 prefix = "v"
+
+[birdcp]
+source = "github"
+github = "paolomainardi/birdcp"
+use_latest_release = true
+prefix = "v"

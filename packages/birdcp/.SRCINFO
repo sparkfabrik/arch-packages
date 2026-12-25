@@ -1,0 +1,15 @@
+pkgbase = birdcp
+	pkgdesc = Copy files between your own NetBird devices, like scp
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/paolomainardi/birdcp
+	arch = x86_64
+	license = Apache-2.0
+	optdepends = libnotify: notification when a file arrives
+	optdepends = netbird: the network birdcp copies over
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/paolomainardi/birdcp/releases/download/v0.1.1/birdcp_0.1.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 1096a095fcf36515d9beeaabade9aaee17a9d2c5976b698a39362bcab138be80
+
+pkgname = birdcp
