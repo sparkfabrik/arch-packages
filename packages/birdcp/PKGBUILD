@@ -1,12 +1,13 @@
 # Maintainer: SparkFabrik platform team
 pkgname=birdcp
 pkgver=0.1.3
-pkgrel=1
-pkgdesc='Copy files between your own NetBird devices, like scp'
+pkgrel=2
+pkgdesc='Send files and sync folders between your own NetBird devices'
 arch=('x86_64')
 url='https://github.com/paolomainardi/birdcp'
 license=('Apache-2.0')
 options=('!strip' '!debug')
+depends=('syncthing')
 optdepends=(
   'libnotify: notification when a file arrives'
   'netbird: the client birdcp needs, unless it is installed in another way'

@@ -18,7 +18,7 @@ Maintained by SparkFabrik. This is an independent repository, not an official Ar
 | Package        | Application                                               | Source                                 | Architecture | Distribution             |
 | -------------- | --------------------------------------------------------- | -------------------------------------- | ------------ | ------------------------ |
 | `voice-strip`  | Live microphone processing and virtual microphone         | Official GitHub release                | `x86_64`     | Signed pacman repository |
-| `birdcp`       | Copies files between your own NetBird devices             | Official GitHub release                | `x86_64`     | Signed pacman repository |
+| `birdcp`       | Sends files and syncs folders between your NetBird devices | Official GitHub release                | `x86_64`     | Signed pacman repository |
 | `herdr-core`   | Herdr terminals for coding agents (`hc` CLI and core)     | Official Herdr release archive         | `x86_64`     | Signed pacman repository |
 | `herdr-app`    | Herdr desktop app for terminals and coding agents         | Official Herdr release archive         | `x86_64`     | Signed pacman repository |
 | `netbird`      | NetBird WireGuard overlay network client (CLI and daemon) | Official GitHub release                | `x86_64`     | Signed pacman repository |
@@ -31,7 +31,7 @@ Maintained by SparkFabrik. This is an independent repository, not an official Ar
 
 `netbird` installs the daemon as `netbird.service` on the default socket that the CLI and `netbird-ui` use. Start it with `sudo systemctl enable --now netbird`, then run `netbird up` or sign in from the tray. `netbird-ui` recommends `netbird` but does not depend on it.
 
-`birdcp` needs a connected NetBird client. Set it up on each device with `birdcp login` and `birdcp service install`; run the second one again after an update, to restart the background service with the new version.
+`birdcp` needs a connected NetBird client, and installs `syncthing`, which `birdcp sync` runs. Set it up on each device with `birdcp login` and `birdcp service install`; run the second one again after an update, to restart the background service with the new version.
 
 `herdr-core`, `herdr-app`, `netbird`, `netbird-ui`, `lastpass-cli`, `voice-strip` and `birdcp` are published as signed binary packages; see [Signed binary repository](#signed-binary-repository). Herdr is third-party software under the Apache-2.0 license, published here with platform-team approval; both Herdr packages install its license and third-party notices. ARM builds and publication to the AUR are outside the current scope.
 
