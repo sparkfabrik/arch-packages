@@ -1,6 +1,6 @@
 # Maintainer: SparkFabrik platform team
 pkgname=birdcp
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Send files and sync folders between your own NetBird devices'
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=(
   'netbird: the client birdcp needs, unless it is installed in another way'
 )
 source_x86_64=("https://github.com/paolomainardi/birdcp/releases/download/v${pkgver}/birdcp_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('0cd5dc7e1bd60fb4082c282909a4c6b4284fec59175b01ffed697749594bf28d')
+sha256sums_x86_64=('39af9d8c8ad003414a0308266eab7130b7d31cbad5685df457852282bf8f45d1')
 
 build() {
   local shell
