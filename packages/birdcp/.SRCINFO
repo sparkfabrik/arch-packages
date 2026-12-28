@@ -1,6 +1,6 @@
 pkgbase = birdcp
 	pkgdesc = Send files and sync folders between your own NetBird devices
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/paolomainardi/birdcp
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = birdcp
 	optdepends = netbird: the client birdcp needs, unless it is installed in another way
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/paolomainardi/birdcp/releases/download/v0.6.0/birdcp_0.6.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = aa711e749a79f94a0226b9b3c324866c15423527b87769b846471e3b442a1aa6
+	source_x86_64 = https://github.com/paolomainardi/birdcp/releases/download/v0.7.0/birdcp_0.7.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 0cd5dc7e1bd60fb4082c282909a4c6b4284fec59175b01ffed697749594bf28d
 
 pkgname = birdcp
